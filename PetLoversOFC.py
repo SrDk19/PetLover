@@ -22,18 +22,18 @@ def logout():
 while True:
     menu_principal()
 
-    opcao = int(input("Escolha uma opção: "))
+    opcao = ler_opcao("Escolha uma opção: ")
 
     if opcao == 1:
         limpar_terminal()
         while True:
             menu_cadastro()
-            opcao_cadastro = int(input("Escolha a opção de cadastro: "))
+            opcao_cadastro = ler_opcao("Escolha a opção de cadastro: ")
 
-            if opcao_cadastro:
+            if opcao_cadastro == 1:
                 while True:
                     menu_usuarios()
-                    opcao_usuario = int(input("Escolha a opção de Funciónario: "))
+                    opcao_usuario = ler_opcao("Escolha a opção de Funciónario: ")
                     if opcao_usuario == 1 and tipo == 'A':
                         cadastro_usuarios()
                     elif opcao_usuario == 2:
@@ -56,7 +56,7 @@ while True:
                 limpar_terminal()
                 while True:
                     menu_clientes()
-                    opcao_usuario = int(input("Escolha a opção de Clientes: "))
+                    opcao_usuario = ler_opcao("Escolha a opção de Clientes: ")
                     if opcao_usuario == 1:
                         cadastro_clientes()
                     elif opcao_usuario == 2:
@@ -80,7 +80,7 @@ while True:
                 limpar_terminal()
                 while True:
                     menu_pets()
-                    opcao_pets = int(input("Escolha a opção de Pets: "))
+                    opcao_pets = ler_opcao("Escolha a opção de Pets: ")
                     if opcao_pets == 1:
                         cadastrar_pet()
                     elif opcao_pets == 2:
@@ -99,7 +99,7 @@ while True:
                 if tipo == 'A':
                     while True:
                         menu_servicos()
-                        opcao_servicos = int(input("Escolha a opção de Serviços: "))
+                        opcao_servicos = ler_opcao("Escolha a opção de Serviços: ")
                         if opcao_servicos == 1:
                             cadastrar_servico()
                         elif opcao_servicos == 2:
@@ -125,7 +125,7 @@ while True:
         limpar_terminal()
         while True:
             menu_atendimento()
-            opcao_atendimento = int(input("Escolha a opção de atendimento: "))
+            opcao_atendimento = ler_opcao("Escolha a opção de atendimento: ")
             if opcao_atendimento == 1:
                 iniciar_atendimento()
             elif opcao_atendimento == 2:
@@ -141,7 +141,7 @@ while True:
         limpar_terminal()
         while True:
             menu_consultas()
-            opcao_consulta = int(input("Escolha a opção de consultas: "))
+            opcao_consulta = ler_opcao("Escolha a opção de consultas: ")
             
             if opcao_consulta == 1:
                 consulta_relatorio_1()
