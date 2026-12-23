@@ -1,5 +1,12 @@
 import os
 
+def ler_opcao(mensagem):
+    """Lê um número do menu. Devolve 0 (opção inválida) se não for número."""
+    try:
+        return int(input(mensagem))
+    except ValueError:
+        return 0
+
 def limpar_terminal():
     if os.name == 'nt':
         os.system('cls')
