@@ -18,7 +18,7 @@ def atualizar_pet():
         if pets[i][0] == nomepet:
             novonome = input("Digite o novo nome do pet: ")
             donocpf = input("Digite o novo CPF do dono: ")  
-            pets[i] = [novonome, donocpf, pets[i][3], pets[i][4]]
+            pets[i] = [novonome, donocpf, pets[i][2], pets[i][3]]
             print("Pet atualizado com sucesso!")
             return
     print("Pet não encontrado.")
@@ -40,11 +40,11 @@ def consultar_pet():
         print("Não há pets cadastrados.")
         return
     else:
-        pet = input("Digite o nome do pet para consultar: ")
+        nomepet = input("Digite o nome do pet para consultar: ")
     
         pet_encontrado = False  
         for pet in pets:  
-            if pet == pets[0]:  
+            if pet[0] == nomepet:  
                 print(f"Nome: {pet[0]}, Dono: {pet[1]}, Espécie: {pet[2]}, Raça: {pet[3]}")
                 pet_encontrado = True
                 break
