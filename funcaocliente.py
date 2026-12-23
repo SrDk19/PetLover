@@ -42,30 +42,29 @@ def clientes_atualizar():
     if len(clientes) == 0:
         print("Não há clientes cadastrados.")
         return
-    while True:
-        nomecliente = input("Digite o nome do cliente para atualizar: ")
-        for i in range(len(clientes)):
-            if nomecliente == clientes[i][0]:
-                novasenha = input("Digite a nova senha: ")
-                clientes[i][1] = novasenha
+    nomecliente = input("Digite o nome do cliente para atualizar: ")
+    for i in range(len(clientes)):
+        if nomecliente == clientes[i][0]:
+            novasenha = input("Digite a nova senha: ")
+            clientes[i][1] = novasenha
 
-                print("Atualização realizada com sucesso!")
-                return True
-
-            else:
-                print("Cliente não encontrado.")
+            print("Atualização realizada com sucesso!")
+            return True
+    print("Cliente não encontrado.")
+    return False
 
 def apagar_cliente():
     if len(clientes) == 0:
         print("Não há clientes cadastrados.")
         return 
-    while True:
-        nomecliente = input("Digite o nome do cliente para remove-lo: ")
-        for i in range(len(clientes)):
-            if nomecliente == clientes[i][0]:
-                del clientes[i]
-                print("Cliente removido com sucesso!")
-                return True
+    nomecliente = input("Digite o nome do cliente para remove-lo: ")
+    for i in range(len(clientes)):
+        if nomecliente == clientes[i][0]:
+            del clientes[i]
+            print("Cliente removido com sucesso!")
+            return True
+    print("Cliente não encontrado.")
+    return False
 
 def consultar_cliente():
     if len(clientes) == 0:
@@ -77,7 +76,7 @@ def consultar_cliente():
         cliente_encontrado = False
         for cliente in clientes:  
             if senhacliente == cliente[1]:  
-                print(f"Nome: {cliente[0]}, Senha: {cliente[1]}, Tipo: {cliente[2]}, CPF: {cliente[3]}")
+                print(f"Nome: {cliente[0]}, Tipo: {cliente[2]}, CPF: {cliente[3]}")
                 cliente_encontrado = True
                 break
         if not cliente_encontrado:
