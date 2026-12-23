@@ -37,31 +37,29 @@ def usuario_atualizar():
     if len(usuarios) == 0:
         print("Não há funcionários cadastrados.")
         return
-    while True:
-        nomeusuario = input("Digite o nome do funcionário para atualizar: ")
-        for i in range(len(usuarios)):
-            if nomeusuario == usuarios[i][0]:
-                novasenha = input("Digite a nova senha: ")
-                usuarios[i][1] = novasenha 
+    nomeusuario = input("Digite o nome do funcionário para atualizar: ")
+    for i in range(len(usuarios)):
+        if nomeusuario == usuarios[i][0]:
+            novasenha = input("Digite a nova senha: ")
+            usuarios[i][1] = novasenha
 
-                print("Atualização realizada com sucesso! YUPPPPIIIII ")
-                return True
-
-            else:
-                print("Funcionário não encontrado.")
-                return False
+            print("Atualização realizada com sucesso! YUPPPPIIIII ")
+            return True
+    print("Funcionário não encontrado.")
+    return False
 
 def apagar_usuario():
     if len(usuarios) == 0:
         print("Não há funcionários cadastrados. Cadastre agora!")
         return 
-    while True:
-        nomeusuario = input("Digite o nome do funcionário para remove-lo: ")
-        for i in range(len(usuarios)):
-            if nomeusuario == usuarios[i][0]:
-                del usuarios[i]
-                print("Funcionário EXTERMINADO com sucesso!")
-                return True
+    nomeusuario = input("Digite o nome do funcionário para remove-lo: ")
+    for i in range(len(usuarios)):
+        if nomeusuario == usuarios[i][0]:
+            del usuarios[i]
+            print("Funcionário EXTERMINADO com sucesso!")
+            return True
+    print("Funcionário não encontrado.")
+    return False
 
 def consultar_usuarios():
     if len(usuarios) == 0:
@@ -70,4 +68,4 @@ def consultar_usuarios():
 
     print("Funcionários cadastrados: ")
     for i in usuarios:
-        print(f"Nome: {i[0]}, Senha: {i[1]}, Tipo: {i[2]}")
+        print(f"Nome: {i[0]}, Tipo: {i[2]}")
